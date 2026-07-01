@@ -146,11 +146,12 @@ a{color:inherit;}
 .auth-foot button{color:var(--accent-3); font-weight:600;}
 
 /* ---------- Layout ---------- */
-.layout{display:flex; flex:1; min-height:100vh;}
+.layout{display:flex; flex:1; min-height:100vh; width:100%; max-width:100vw; overflow-x:hidden;}
 .sidebar{
-  width:240px; flex-shrink:0; background:var(--bg-elev); border-right:1px solid var(--line);
+  width:240px; min-width:240px; flex-shrink:0; background:var(--bg-elev); border-right:1px solid var(--line);
   display:flex; flex-direction:column; padding:24px 16px; position:sticky; top:0; height:100vh;
 }
+.main{flex:1; min-width:0; width:100%; overflow-x:hidden; display:flex; flex-direction:column;}
 .sb-brand{display:flex; align-items:center; gap:10px; padding:0 8px 26px; border-bottom:1px solid var(--line); margin-bottom:18px;}
 .sb-brand .brand-ring{width:32px; height:32px;}
 .sb-brand .brand-ring::after{width:21px; height:21px;}
@@ -188,7 +189,7 @@ a{color:inherit;}
 .icon-btn:hover{background:var(--line);}
 .icon-btn svg{width:19px; height:19px;}
 .badge-dot{position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--danger); border:2px solid var(--bg-elev);}
-.content{padding:28px; max-width:1180px; width:100%; margin:0 auto; flex:1;}
+.content{padding:28px; max-width:1180px; width:100%; max-width:100%; margin:0 auto; flex:1; overflow-x:hidden; box-sizing:border-box;}
 
 .mobile-topbar{display:none;}
 .mobile-tabbar{display:none;}
@@ -396,7 +397,9 @@ textarea{width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid v
 
 /* ---------- Responsive ---------- */
 @media (max-width:900px){
-  .sidebar{display:none;}
+  .sidebar{display:none !important; width:0 !important; min-width:0 !important; padding:0 !important; border:none !important; overflow:hidden !important;}
+  .layout{display:block !important; width:100% !important; max-width:100vw !important;}
+  .main{width:100% !important; max-width:100vw !important; display:flex !important; flex-direction:column !important;}
   .mobile-topbar{
     display:flex; align-items:center; justify-content:space-between; padding:14px 16px;
     background:var(--bg-elev); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20;
